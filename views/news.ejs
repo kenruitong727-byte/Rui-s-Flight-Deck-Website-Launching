@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="<%= metaDescription %>">
+    <title><%= pageTitle %></title>
+    <%- include('partials/theme-head') %>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <%- include('partials/header', { isHome: false, signUpLabel, logoImage }) %>
+
+    <main class="page page-enter">
+      <section class="news-hero reveal" aria-labelledby="news-title">
+        <p class="eyebrow">Aviation News</p>
+        <h1 id="news-title" class="title-xl news-title">Latest From the Airspace</h1>
+        <p class="hero-copy news-copy">Up-to-date news about the world of aviation, make sure come check it out</p>
+      </section>
+
+      <section class="news-section" aria-live="polite">
+        <div class="news-grid" data-news-grid>
+          <article class="news-card loading-card">
+            <div class="radar-loader" aria-hidden="true">
+              <span class="radar-sweep"></span>
+              <span class="radar-dot dot-one"></span>
+              <span class="radar-dot dot-two"></span>
+              <span class="radar-dot dot-three"></span>
+            </div>
+            <p>Scanning aviation news...</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/site.js"></script>
+  </body>
+</html>

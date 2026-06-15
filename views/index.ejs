@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="<%= metaDescription %>">
+    <title><%= pageTitle %></title>
+    <%- include('partials/theme-head') %>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="home-page">
+    <%- include('partials/header', { isHome: true, signUpLabel, logoImage }) %>
+
+    <main>
+      <section class="home-hero" aria-labelledby="hero-title">
+        <div class="hero-title-lockup">
+          <h1 id="hero-title" class="title-hero flip-board" data-flip-lines="WELCOME TO RUI'S FLIGHT DECK PODCAST" data-narrow-word="RUI'S">WELCOME TO RUI&rsquo;S FLIGHT DECK PODCAST</h1>
+        </div>
+        <a class="scroll-cue" href="#featured" aria-label="Scroll to Featured Launch">
+          <span></span>
+          <span></span>
+          <span></span>
+        </a>
+      </section>
+
+      <section id="featured" class="featured-section page-section reveal">
+        <div class="section-shell">
+          <p class="eyebrow">Now Boarding</p>
+          <h2 class="flip-board featured-title" data-flip-text="<%= featuredLaunchHeading %>"><%= featuredLaunchHeading %></h2>
+          <p><%= featuredLaunchContent %></p>
+
+          <%- include('partials/episode-cards', { extraClass: 'featured-episodes' }) %>
+        </div>
+      </section>
+
+      <section class="partner-section page-section reveal" aria-labelledby="partner-title">
+        <div class="section-shell partner-shell partner-shell-simple">
+          <h2 id="partner-title" class="title-lg">Our Partner</h2>
+          <img class="partner-logo" src="/piaviation.webp" alt="Partner logo">
+        </div>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+    <%- include('partials/signup-modal') %>
+    <%- include('partials/episode-modal') %>
+    <script src="/site.js"></script>
+  </body>
+</html>

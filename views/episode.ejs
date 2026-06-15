@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <%- include('partials/theme-head') %>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <%- include('partials/header', { isHome: false, signUpLabel, logoImage }) %>
+
+    <main class="page page-full page-enter">
+      <section class="page-panel reveal" aria-labelledby="episodes-title">
+        <p class="eyebrow">Episode Runway</p>
+        <h1 id="episodes-title" class="title-xl">The Latest</h1>
+        <%- include('partials/episode-cards') %>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+    <%- include('partials/episode-modal') %>
+    <script src="/site.js"></script>
+  </body>
+</html>

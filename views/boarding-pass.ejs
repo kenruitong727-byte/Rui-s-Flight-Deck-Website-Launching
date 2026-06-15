@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="<%= metaDescription %>">
+    <title><%= pageTitle %></title>
+    <%- include('partials/theme-head') %>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <%- include('partials/header', { isHome: false, signUpLabel, logoImage }) %>
+
+    <main class="page page-full page-enter">
+      <section class="boarding-page reveal" aria-labelledby="boarding-title">
+        <div class="boarding-copy">
+          <p class="eyebrow">Extra</p>
+          <h1 id="boarding-title">Personalized Boarding Pass</h1>
+          <p>Hey, come customize your own boarding pass</p>
+        </div>
+
+        <div class="boarding-workspace">
+          <form class="boarding-form" data-boarding-form>
+            <div class="form-group">
+              <label for="boarding-name">Passenger Name</label>
+              <input type="text" id="boarding-name" name="passenger" value="Rui's Flight Deck Guest" maxlength="28" data-passenger-input>
+            </div>
+            <div class="boarding-field-row">
+              <div class="form-group">
+                <label for="boarding-from">From</label>
+                <input type="text" id="boarding-from" name="from" value="Cockpit" maxlength="18" data-from-input>
+              </div>
+              <div class="form-group">
+                <label for="boarding-to">To</label>
+                <input type="text" id="boarding-to" name="to" value="Flight Deck" maxlength="18" data-to-input>
+              </div>
+            </div>
+            <div class="boarding-actions">
+              <button class="submit-btn" type="submit" data-claim-pass>Claim Boarding Pass</button>
+              <button class="contact-btn boarding-print-btn" type="button" data-print-pass hidden>Print / Save PDF</button>
+              <p class="boarding-claim-note" data-claim-note>Fill in the details, then claim your pass.</p>
+            </div>
+          </form>
+
+          <article class="boarding-pass boarding-pass-template" aria-label="Rui's Flight Deck boarding pass" data-boarding-pass>
+            <img src="/Rui’s Flight Deck (Number).jpg" alt="Rui's Flight Deck boarding pass template">
+            <strong class="pass-field pass-name" data-passenger-output>Rui's Flight Deck Guest</strong>
+            <strong class="pass-field pass-date" data-date-output>Current Date</strong>
+            <strong class="pass-field pass-from" data-from-output>Cockpit</strong>
+            <strong class="pass-field pass-to" data-to-output>Flight Deck</strong>
+            <strong class="pass-field pass-stub-name" data-passenger-output>Rui's Flight Deck Guest</strong>
+            <strong class="pass-field pass-time" data-time-output>Current EST Time</strong>
+            <strong class="pass-field pass-number" data-pass-number>Pending Claim</strong>
+            <div class="boarding-claimed-stamp" data-claimed-stamp>Claimed</div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/site.js"></script>
+  </body>
+</html>

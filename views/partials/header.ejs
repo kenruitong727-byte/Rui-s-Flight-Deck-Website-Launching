@@ -1,0 +1,60 @@
+<header class="site-header <%= isHome ? 'home-header' : 'page-header' %>">
+  <nav class="nav" aria-label="Main navigation">
+    <% if (isHome) { %>
+      <div class="home-left-controls">
+        <button class="nav-action sign-up-link" type="button" data-open-signup><%= signUpLabel %></button>
+        <button class="theme-toggle" type="button" aria-label="Switch to day theme" aria-pressed="false" data-theme-toggle>
+          <span class="theme-toggle-track">
+            <span class="theme-toggle-thumb"></span>
+          </span>
+          <span class="theme-toggle-text" data-theme-toggle-text>Night</span>
+        </button>
+      </div>
+      <a class="home-wordmark" href="/" aria-label="Refresh Rui's Flight Deck">
+        <span>Rui's Flight Deck</span>
+        <img class="home-wordmark-logo" src="<%= logoImage %>" alt="">
+      </a>
+    <% } else { %>
+      <a class="brand" href="/" aria-label="Rui's Flight Deck home">
+        <img class="brand-logo" src="<%= logoImage %>" alt="Rui's Flight Deck logo">
+        <span class="brand-name">Rui's Flight Deck</span>
+      </a>
+    <% } %>
+
+    <div class="nav-links" role="menubar" aria-label="Top navigation">
+      <div class="dropdown" role="none">
+        <button class="dropbtn" type="button" aria-haspopup="true" aria-expanded="false">About us</button>
+        <div class="dropdown-content" role="menu">
+          <a href="/about" role="menuitem">Host Bio</a>
+          <a href="/about#mission" role="menuitem">Mission</a>
+        </div>
+      </div>
+
+      <a class="nav-action" href="/news">News</a>
+
+      <div class="dropdown" role="none">
+        <button class="dropbtn" type="button" aria-haspopup="true" aria-expanded="false">Extras</button>
+        <div class="dropdown-content" role="menu">
+          <a href="/boarding-pass" role="menuitem">Boarding Pass</a>
+        </div>
+      </div>
+
+      <div class="dropdown" role="none">
+        <button class="dropbtn subscribe-link" type="button" aria-haspopup="true" aria-expanded="false">Subscribe</button>
+        <div class="dropdown-content" role="menu">
+          <a href="https://open.spotify.com/episode/47e4q9Fj15g4u6lSIEQ6ua" role="menuitem" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://www.youtube.com/@TheAviationStory-rl" role="menuitem" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="#" role="menuitem">Apple Podcast</a>
+        </div>
+      </div>
+
+      <div class="dropdown" role="none">
+        <button class="dropbtn" type="button" aria-haspopup="true" aria-expanded="false">Contact</button>
+        <div class="dropdown-content" role="menu">
+          <a href="/contact" role="menuitem">Contact Us</a>
+          <a href="/feedback" role="menuitem">Feedback</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,39 @@
+<footer class="site-footer" aria-label="Footer information">
+  <div class="footer-content">
+    <h3><%= siteName %></h3>
+    <img class="footer-brand-image" src="/Vodcast Profile Pic (18 x 18 in).png" alt="Rui's Flight Deck profile">
+    <p><%= siteDescription %></p>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact Us</a>
+      <a href="/feedback">Feedback</a>
+    </div>
+  </div>
+
+  <div class="footer-contact">
+    <h3>Get In Touch</h3>
+    <div class="contact-info">
+      <p>Email: <a href="mailto:<%= contactEmail %>"><%= contactEmail %></a></p>
+      <p>Tel: <a href="tel:+1<%= contactPhoneNum %>">+1 (720) 300 6781</a></p>
+    </div>
+    <a href="/contact" class="contact-btn">Contact Us</a>
+  </div>
+
+  <div class="footer-social">
+    <h3>Explore</h3>
+    <picture>
+      <source srcset="/IMG_5511.webp" media="(prefers-color-scheme: light)">
+      <img class="footer-explore-image" src="/IMG_3882.webp" alt="Aircraft at sunset" data-theme-image data-night-src="/IMG_3882.webp" data-day-src="/IMG_5511.webp">
+    </picture>
+    <p>Follow the latest episodes, aviation updates, and new ideas from the flight deck.</p>
+    <div class="footer-links compact">
+      <a href="/news">Aviation News</a>
+      <a href="/episodes">Episodes</a>
+    </div>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <p>&copy; <%= copyrightYear %> <%= copyrightName %>. All rights reserved.</p>
+</div>

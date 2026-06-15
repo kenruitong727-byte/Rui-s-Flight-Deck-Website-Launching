@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <%- include('partials/theme-head') %>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <%- include('partials/header', { isHome: false, signUpLabel, logoImage }) %>
+
+    <main class="page page-enter about-page">
+      <section class="profile-panel reveal" aria-labelledby="about-title">
+        <div class="profile-copy">
+          <p class="eyebrow"><%= eyebrow %></p>
+          <h1 id="about-title" class="title-xl"><%= heading %></h1>
+          <p class="hero-copy about-body"><%= heroCopy %></p>
+          <p class="about-body"><%= profileIntro %></p>
+        </div>
+
+        <figure class="profile-card">
+          <img src="<%= profileImage %>" alt="Rui profile photo">
+          <figcaption>Host of Rui's Flight Deck</figcaption>
+        </figure>
+      </section>
+
+      <section id="mission" class="mission-section reveal">
+        <p class="eyebrow">Mission</p>
+        <h2>What this podcast is built for</h2>
+        <ul class="check-list">
+          <% mission.forEach(function(item){ %>
+            <li><%= item %></li>
+          <% }); %>
+        </ul>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/site.js"></script>
+  </body>
+</html>
